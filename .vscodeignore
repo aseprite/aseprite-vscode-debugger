@@ -1,0 +1,6 @@
+**
+!images/*.png
+!out/extension.js
+!package.json
+!LICENSE.md
+!README.md

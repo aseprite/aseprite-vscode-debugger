@@ -1,0 +1,125 @@
+{
+    "name": "aseprite-vscode-debugger",
+    "displayName": "Aseprite Debugger",
+    "version": "0.1.0",
+    "description": "Aseprite Debugger Client for Visual Studio Code",
+    "publisher": "aseprite",
+    "license": "MIT",
+    "keywords": [
+        "lua",
+        "debugger"
+    ],
+    "engines": {
+        "vscode": "^1.89.0"
+    },
+    "icon": "images/logo.png",
+    "categories": [
+        "Debuggers"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/aseprite/aseprite-debugger"
+    },
+    "bugs": {
+        "url": "https://github.com/aseprite/aseprite-debugger/issues"
+    },
+    "activationEvents": [
+        "onDebug"
+    ],
+    "contributes": {
+        "breakpoints": [
+            {
+                "language": "lua"
+            }
+        ],
+        "debuggers": [
+            {
+                "type": "aseprite-lua",
+                "languages": [
+                    "lua"
+                ],
+                "label": "Aseprite Debugger",
+                "configurationAttributes": {
+                    "attach": {
+                        "properties": {
+                            "address": {
+                                "type": "string",
+                                "description": "Address of the Aseprite debugger to connect to, usually localhost."
+                            },
+                            "port": {
+                                "type": "number",
+                                "description": "Port of the Aseprite Lua debugger to connect to."
+                            },
+                            "extensionName": {
+                                "type": "string",
+                                "description": "The extension to debug, must be installed."
+                            }
+                        },
+                        "required": [
+                            "address",
+                            "port",
+                            "extensionName"
+                        ]
+                    },
+                    "launch": {
+                        "properties": {
+                            "address": {
+                                "type": "string",
+                                "description": "Address of the Aseprite debugger to connect to, usually localhost."
+                            },
+                            "port": {
+                                "type": "number",
+                                "description": "Port of the Aseprite Lua debugger to connect to."
+                            },
+                            "extensionName": {
+                                "type": "string",
+                                "description": "The extension to debug, must be installed. Will disable and re-enable before debugging."
+                            },
+                            "scriptFilename": {
+                                "type": "string",
+                                "description": "The script to debug, can be a relative path to the 'scripts' folder or an absolute path."
+                            }
+                        },
+                        "required": [
+                            "address",
+                            "port"
+                        ]
+                    }
+                },
+                "initialConfigurations": [],
+                "configurationSnippets": [
+                    {
+                        "label": "Aseprite Debugger",
+                        "description": "Configuration to debug Aseprite Lua",
+                        "body": {
+                            "request": "launch",
+                            "scriptFilename": "",
+                            "extensionName": "",
+
+                            "address": "localhost",
+                            "port": 58000,
+                            "name": "Debug",
+                            "type": "aseprite-lua"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "devDependencies": {
+        "@types/node": "^17.0.21",
+        "@types/vscode": "^1.89.0",
+        "@vscode/vsce": "^3.9.1",
+        "typescript": "^6.0.3"
+    },
+    "dependencies": {
+        "@vscode/debugadapter": "^1.68.0",
+        "@vscode/debugprotocol": "^1.68.0"
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "package": "npx vsce package -o out/aseprite-debugger.vsix",
+        "compile": "tsc -p ./"
+    },
+    "main": "./out/extension.js"
+}
